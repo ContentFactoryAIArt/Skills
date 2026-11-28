@@ -1,6 +1,6 @@
 ---
 name: contentfactory-3d
-description: Author, inspect, simulate, animate, export or render ContentFactory Blender and supported 2D scenes.
+description: Author, inspect, repair, simulate, animate, export or render ContentFactory Blender and supported 2D scenes. Repair individual mesh parts, reuse symmetrical geometry and review the result from multiple angles.
 ---
 
 # ContentFactory 3D and 2D animation
@@ -12,7 +12,7 @@ Follow the [shared workflow](../contentfactory/SKILL.md). For a film, recover th
 3. Use supported scene inspection or animation preview for material staging checks, then render the planned range. Poll the durable job and verify actual motion, contacts, occlusions, continuity and the requested output. Endpoint stills establish poses and geometry. Playback establishes how the action unfolds.
 4. Use `blender_scene_export` or the supported operation for the required editable result. Check export fidelity since editable BLEND, evaluated GLB, static simulation samples and MP4 preserve different kinds of data.
 
-Use a texture pass on an existing project GLB when its silhouette and proportions are correct and a reference calls for a different finish, sharper markings or improved surface detail. Discover `photo_object_texture` and follow the [surface refinement workflow](../contentfactory-photo-scene/SKILL.md#refine-the-surface-of-an-accepted-mesh). Rebuild or edit the geometry for missing parts and silhouette errors.
+When a silhouette or joint looks wrong, compare the static source, bind pose and affected frame from the same cameras. If the defect appears during motion, inspect bone orientation, weights and pose. For a defect visible in the static mesh, follow [component selection, repair and verification](references/mesh-repair.md) before rigging. Use the [surface refinement workflow](../contentfactory-photo-scene/SKILL.md#refine-the-surface-of-an-accepted-mesh) when the shape is correct and the finish, markings or surface detail need work.
 
 ## Prepare a model for character motion
 

@@ -23,6 +23,8 @@ If the photographs cover the required angles, proceed directly to mesh generatio
 
 Review photographed and generated views together. Check identity, pose, proportions, handedness, silhouette and attachment points. A related model or a different pose can inform visual research but cannot supply a geometric view of this object. Isolate interfering backgrounds and replace inconsistent views. For each accepted image retain its viewpoint, asset/file pin, SHA-256 and provenance. Identify details inferred by generation.
 
+For thin, overlapping or articulated parts, include an angle that reveals the gaps and the attachment to the body. In a spread-hand pose, count the four fingers and opposing thumb on each visible hand. Check the thumb side, the gaps between tips and the wrist connection at full size. A detail crop helps review this area. Keep full-subject images for the generator's named viewpoints.
+
 ## 3. Generate the geometry
 
 Discover `photo_object_generate_mesh` and use a model named in its live description. With `orbit` or `prism`, submit one job per object with a reviewed front image in `mesh.image`. Put matching side or rear photos in `mesh.additionalViews`. Both models accept left, right and back. Orbit also accepts top, bottom, left-front and right-front. Use the exact viewpoint values in the schema. A single image is sufficient when the brief and reference coverage support it.
@@ -41,7 +43,7 @@ Discover `photo_object_texture` and choose an available surface model from its d
 
 For a dense mesh or a character that needs to perform, use the optional [retopology, rigging and animation steps](../contentfactory-3d/SKILL.md#prepare-a-model-for-character-motion) after reviewing the reconstructed shape.
 
-Open the GLB with `blender_model_inspect`. Render the front, the corresponding side or rear views and an intermediate angle. Compare silhouettes, materials and the critical parts against the original and reviewed images. Check that distinct parts remain separate and that attachments stay connected through the turn. Report discrepancies and return to the affected 2D views if a new reconstruction is necessary.
+Open the GLB with `blender_model_inspect`. Render the front, the corresponding side or rear views and an intermediate angle. Compare silhouettes, materials and the critical parts against the original and reviewed images. Check that distinct parts remain separate and that attachments stay connected through the turn. When a defect affects one object or region, use [component selection and repair](../contentfactory-3d/references/mesh-repair.md) to preserve accepted geometry. Return to the affected 2D views when the references cannot resolve the shape.
 
 For a multi-object scene, place the approved meshes using the original camera and visible support or occlusion relationships. For insertion into an existing scene, inspect both documents, append each owned GLB to the target scene's `models`, export an editable copy with `blender_scene_export` and reopen it. Deliver the asset/file pin, included objects, omissions and uncertain surfaces.
 
