@@ -23,13 +23,19 @@ If the photographs cover the required angles, proceed directly to mesh generatio
 
 Review photographed and generated views together. Check identity, pose, proportions, handedness, silhouette and attachment points. A related model or a different pose can inform visual research but cannot supply a geometric view of this object. Isolate interfering backgrounds and replace inconsistent views. For each accepted image retain its viewpoint, asset/file pin, SHA-256 and provenance. Identify details inferred by generation.
 
-## 3. Submit the reviewed set to Hunyuan 3D 3.6
+## 3. Generate the geometry
 
-Discover the current `photo_object_generate_mesh` contract. For `hy-3d-3.6`, submit **one multi-view job per object** using the reviewed front image and its additional views together. Tencent's API takes the front view in `image_url` and at least one additional image in `multi_view_images`. It accepts one image per label from `left`, `right`, `back`, `top`, `bottom`, `left_front` or `right_front`. Supply the front pin in `mesh.image` and each additional pin and viewpoint in `mesh.additionalViews` as declared by the live MCP contract. ContentFactory backend hosts submit and poll Tencent REST jobs and stream the result into project storage. [Tencent API guide](https://indonesia.tencentcloud.com/jp/document/product/1300/86390)
+Discover `photo_object_generate_mesh` and use a model named in its live description. With `orbit` or `prism`, submit one job per object with a reviewed front image in `mesh.image`. Put matching side or rear photos in `mesh.additionalViews`. Both models accept left, right and back. Orbit also accepts top, bottom, left-front and right-front. Use the exact viewpoint values in the schema. A single image is sufficient when the brief and reference coverage support it.
 
-If the operation is missing or its schema exposes only `mesh.image`, retain the prepared views and report that the MCP multi-view binding is unavailable. **Stop before the paid submission.** A contact sheet or one independently generated mesh per angle cannot provide this joint reconstruction.
+If the brief requires multiple views, verify that the operation accepts `mesh.additionalViews`. If it does not, retain the prepared views and report that the MCP multi-view binding is unavailable. **Stop before the paid submission.** A contact sheet or one independently generated mesh per angle cannot provide this joint reconstruction.
 
-When the multi-view binding is available and provider transfer and spend are authorized, use one idempotency key for the exact model and ordered input set. Wait on that job and retain the output pin, `photoScene.providerJobId` and `photoScene.objectMeshSha256`. Reconcile an uncertain submission before another paid request.
+When the model inputs are bound and provider transfer and spend are authorized, use one idempotency key for the exact model and ordered input set. Wait on that job and retain the output pin, `photoScene.providerJobId` and `photoScene.objectMeshSha256`. Reconcile an uncertain submission before another paid request.
+
+### Refine the surface of an accepted mesh
+
+Inspect the silhouette and visible attachments first. Revisit the reference views and geometry when a part is missing, fused or misshapen. Use a separate surface pass when the shape is right and the material, markings or fine surface detail need work, or when the user requests another finish. A mesh whose existing texture already meets the brief is ready for scene placement.
+
+Discover `photo_object_texture` and choose an available surface model from its description. Supply the immutable original GLB as `sourceMesh` and a clear reference showing the intended appearance as `referenceImage`. Submit one job for the chosen finish and keep both the original and returned GLB pins. Render both under the same neutral light from front, side and rear. Check seams, orientation, material response and important markings before adopting the result. If the operation is unavailable, retain the inputs for later use.
 
 ## 4. Inspect the mesh and place it in the scene
 
