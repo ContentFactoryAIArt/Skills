@@ -39,6 +39,8 @@ Discover `photo_object_texture` and choose an available surface model from its d
 
 ## 4. Inspect the mesh and place it in the scene
 
+For a dense mesh or a character that needs to perform, use the optional [retopology, rigging and animation steps](../contentfactory-3d/SKILL.md#prepare-a-model-for-character-motion) after reviewing the reconstructed shape.
+
 Open the GLB with `blender_model_inspect`. Render the front, the corresponding side or rear views and an intermediate angle. Compare silhouettes, materials and the critical parts against the original and reviewed images. Check that distinct parts remain separate and that attachments stay connected through the turn. Report discrepancies and return to the affected 2D views if a new reconstruction is necessary.
 
 For a multi-object scene, place the approved meshes using the original camera and visible support or occlusion relationships. For insertion into an existing scene, inspect both documents, append each owned GLB to the target scene's `models`, export an editable copy with `blender_scene_export` and reopen it. Deliver the asset/file pin, included objects, omissions and uncertain surfaces.

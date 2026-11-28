@@ -14,4 +14,14 @@ Follow the [shared workflow](../contentfactory/SKILL.md). For a film, recover th
 
 Use a texture pass on an existing project GLB when its silhouette and proportions are correct and a reference calls for a different finish, sharper markings or improved surface detail. Discover `photo_object_texture` and follow the [surface refinement workflow](../contentfactory-photo-scene/SKILL.md#refine-the-surface-of-an-accepted-mesh). Rebuild or edit the geometry for missing parts and silhouette errors.
 
+## Prepare a model for character motion
+
+Discover and describe `model_mesh_process` on the live media MCP. Each call takes one project GLB pinned by asset ID, file ID and SHA-256 and creates a separate paid job. Use a new idempotency key for a different operation. Wait on the same job with `media_processing_job_wait` and pin its published output before the next stage.
+
+- Choose `processing.retopology` when a dense mesh needs fewer triangles for editing or rigging. Omit `faceLimit` for an adaptive target or set it between 500 and 20,000. Use `smartUv` when a new UV layout is needed. Compare the resulting silhouette, seams and baked material with the source. Keep the higher-detail mesh for close-ups if reduction damages visible features.
+- Choose `processing.rigging` when a character needs a skeleton for preset motion. Select the matching `rigType` and inspect the published skin, joint hierarchy and bind pose in Blender. Keep the ContentFactory rigging job ID alongside its output pin.
+- Choose `processing.animation` for a performance available as a preset. Pass the same project's rigging job ID as `riggingJobId`, its exact GLB as `sourceMesh`, and one to five `presets`. Set `inPlace` when Blender should control travel or the subject must keep its footing. Inspect the returned GLB's actions, select the intended action and range, and play it in the staged Blender scene. Check the feet, extremities and attached objects throughout the shot.
+
+For a rigid prop turn or camera move, animate the model or camera transform in Blender. Add a skeleton when the requested motion deforms the subject.
+
 See [operation routes](../contentfactory/references/operation-routes.md). Deliver owned output pins and editable state to the orchestrator when part of a film. Report a missing native capability with the affected beat or artifact.
