@@ -5,7 +5,7 @@ description: Author, inspect, simulate, animate, export or render ContentFactory
 
 # ContentFactory 3D and 2D animation
 
-Follow the [shared workflow](../contentfactory/SKILL.md). For a film, recover the director's staged action and continuity. A standalone model or still render uses its own brief.
+Follow the [shared workflow](../contentfactory/SKILL.md). For a film, recover the director's staged action and continuity. A standalone model or still render uses its own brief. For editable meshes reconstructed from a photograph, start with [Photo to 3D](../contentfactory-photo-scene/SKILL.md).
 
 1. Inspect exact owned inputs. Use `blender_model_inspect` for stable model nodes and actions, then discover the relevant native capabilities for geometry, materials, lighting, rigs, simulation, animation or Grease Pencil. Build a typed scene from discovered controls and retain immutable source pins.
 2. For new authored animation, follow the [reference and storyboard approval procedure](../contentfactory/references/director-approval.md) before submitting moving renders, including motion tests. Stage a complete action with character, object, drawing or simulation changes. If this replaces a failed model take, preserve the beat and get approval for materially changed staging.

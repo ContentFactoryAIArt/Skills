@@ -16,6 +16,7 @@ Work in the selected ContentFactory project. Recover the brief, accepted choices
 | Make precise corrections, masks or layered photo edits | [Photo](../contentfactory-photo/SKILL.md) |
 | Edit video/audio timelines, captions, transitions or effects, then render | [Composition](../contentfactory-composition/SKILL.md). See [small edits](references/small-edits.md) for timecode and scene revisions |
 | Inspect, transcribe, process media or clean standalone audio | [Media](../contentfactory-media/SKILL.md) |
+| Reconstruct selected objects or a whole scene from a photograph | [Photo to 3D](../contentfactory-photo-scene/SKILL.md) |
 | Author, animate or simulate 3D/2D scenes | [3D](../contentfactory-3d/SKILL.md) |
 | Find, import, transfer or organize project assets | [Assets](../contentfactory-assets/SKILL.md) |
 | Research or collect creative sources, including Telegram | [Research](../contentfactory-research/SKILL.md) |
