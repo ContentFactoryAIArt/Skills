@@ -27,6 +27,8 @@ Review photographed and generated views together. Check identity, pose, proporti
 
 For thin, overlapping or articulated parts, include an angle that reveals the gaps and the attachment to the body. Count distinct features and check handedness against the reference at full size. For named viewpoints, show the entire reconstruction target in each image. A part-level job needs the complete master part and its mating edge in view. A whole-object job needs the complete object.
 
+For assembly, hand the 3D workflow the full-subject reference pin, the chosen master and its side, accepted view pins with provenance, and corresponding landmarks on the part and mating surface. Identify side-specific geometry or markings separately. A useful landmark can be located consistently on both the photographic reference and the reconstructed mesh.
+
 ## 3. Generate the geometry
 
 Discover `photo_object_generate_mesh` and use a model named in its live description. With `orbit` or `prism`, submit one job per object with a reviewed front image in `mesh.image`. Put matching side or rear photos in `mesh.additionalViews`. Both models accept left, right and back. Orbit also accepts top, bottom, left-front and right-front. Use the exact viewpoint values in the schema. A single image is sufficient when the brief and reference coverage support it.
@@ -46,6 +48,8 @@ Discover `photo_object_texture` and choose an available surface model from its d
 For a dense mesh or a character that needs to perform, use the optional [retopology, rigging and animation steps](../contentfactory-3d/SKILL.md#prepare-a-model-for-character-motion) after reviewing the reconstructed shape.
 
 Open the GLB with `blender_model_inspect`. Render the front, the corresponding side or rear views and an intermediate angle. Compare silhouettes, materials and the critical parts against the original and reviewed images. Check that distinct parts remain separate and that attachments stay connected through the turn. When a defect affects one object or region, use [component selection and repair](../contentfactory-3d/references/mesh-repair.md) to preserve accepted geometry. Return to the affected 2D views when the references cannot resolve the shape.
+
+If the repair uses staged component segmentation, retain the ContentFactory job ID and any provider request or task ID separately. Start component generation only after the job publishes the segmented FBX and its matching face map. Recover a submission that returned only a provider request ID through the original job before considering another paid call.
 
 For a multi-object scene, place the approved meshes using the original camera and visible support or occlusion relationships. For insertion into an existing scene, inspect both documents, append each owned GLB to the target scene's `models`, export an editable copy with `blender_scene_export` and reopen it. Deliver the asset/file pin, included objects, omissions and uncertain surfaces.
 
