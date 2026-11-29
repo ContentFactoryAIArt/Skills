@@ -6,8 +6,16 @@ Pin the original asset, file and SHA-256. For a GLB, inspect its mesh nodes with
 
 - **Placement or proportion.** Translate, rotate or scale the existing component when its geometry is intact. An affine transform can correct a uniformly skewed component. Missing faces or fused features need a different repair.
 - **An intact matching object or part exists.** Reuse a full object for a repeated assembly, or copy a single component when the rest of the object already matches. An identical repeat needs a copy. An opposite-handed counterpart may need reflection in the object's own symmetry plane. Compare attachments, fasteners, lettering, wear and other side-specific features before choosing the donor.
-- **A component is embedded in a larger mesh.** Isolate and inspect it first. A mesh-node transform acts on every face in that node. Use the staged component workflow below when the boundaries need editing.
+- **A component is embedded in a larger mesh.** Inspect the base polygons in the editable scene. For a known region, remove its selected faces using the workflow below. For inferred component boundaries, review a staged segmentation.
 - **The surface itself is missing or fused.** Use a matching donor, author the missing geometry with available mesh tools, or reconstruct the part from reviewed views. Relabeling faces changes their component membership. Recovering a separated feature still requires geometry that matches the references.
+
+## Remove selected faces from an editable scene
+
+Discover `blender_mesh_inspect_faces`, `blender_mesh_delete_faces` and `media_processing_job_wait`. Resolve the source asset and file in the selected project and pin its SHA-256. If the model is still a GLB, export the scene as BLEND once with `blender_scene_export` and use that saved file throughout the edit.
+
+1. Submit `blender_mesh_inspect_faces` with `sourceBlend` and wait for its JSON artifact. Omit `objectName` to list mesh objects and face counts. Repeat with the exact returned name to get local vertex coordinates, the world transform and polygon connectivity. Each index in `faces` identifies one polygon in the base mesh of this file revision.
+2. Choose the polygons against the named object's inspection. Send a short selection as `inlineFaces.faceIds`. For a large selection, let a script download the inspection artifact and write `{"faceIds":[...]}`. Stream that file through the [project upload workflow](../../contentfactory-assets/SKILL.md) and pass its owned asset/file pin and SHA-256 as `selectionFile`. Pass the selected count as `expectedFaceCount`.
+3. Submit `blender_mesh_delete_faces` with the same project, source pin and object name, plus the selection, output name and an idempotency key. Wait for the worker receipt. Check the before, deleted and after counts and retain the new BLEND output. Inspect that revision again before selecting more faces. Removing polygons creates an open boundary wherever the removed region touched retained faces.
 
 ## Apply a local correction
 
