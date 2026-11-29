@@ -1,11 +1,13 @@
 ---
 name: contentfactory-3d
-description: Author, inspect, repair, simulate, animate, export or render ContentFactory Blender and supported 2D scenes. Repair individual mesh parts, reuse symmetrical geometry and review the result from multiple angles.
+description: Author, inspect, repair, simulate, animate, export or render ContentFactory Blender and supported 2D scenes. Assemble complex characters and objects from parts, reuse mirrored geometry and verify the assembled model.
 ---
 
 # ContentFactory 3D and 2D animation
 
 Follow the [shared workflow](../contentfactory/SKILL.md). For a film, recover the director's staged action and continuity. A standalone model or still render uses its own brief. For editable meshes reconstructed from a photograph, start with [Photo to 3D](../contentfactory-photo-scene/SKILL.md).
+
+For a complex subject, plan the assembly before generating geometry. Identify the main form, unique parts, repeats and left/right pairs. Choose one master for each repeat or pair. Copy identical parts and mirror handed counterparts in the subject's local frame. Compare the assembled pair at the intended viewing distance before rigging. Follow [part assembly and pair review](references/mesh-repair.md#assemble-a-complex-subject-from-parts) for reference selection, intentional asymmetry and the supported Blender routes.
 
 1. Inspect exact owned inputs. Use `blender_model_inspect` for stable model nodes and actions, then discover the relevant native capabilities for geometry, materials, lighting, rigs, simulation, animation or Grease Pencil. Build a typed scene from discovered controls and retain immutable source pins.
 2. For new authored animation, follow the [reference and storyboard approval procedure](../contentfactory/references/director-approval.md) before submitting moving renders, including motion tests. Stage a complete action with character, object, drawing or simulation changes. If this replaces a failed model take, preserve the beat and get approval for materially changed staging.

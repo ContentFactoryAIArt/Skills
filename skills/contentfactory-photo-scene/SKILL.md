@@ -7,6 +7,8 @@ description: Reconstruct selected objects or a whole scene from a photograph. Se
 
 Keep the original, masks, source photographs, generated views and meshes in the user's ContentFactory project. Discover tools with `operations_list` and `operations_describe`. Use each live contract revision and bind media by project, asset ID, immutable file ID and SHA-256. For several objects, prepare a separate view set for each object.
 
+For a complex object or character, first use the full-subject photo to establish proportions and [plan the parts and their symmetry](../contentfactory-3d/references/mesh-repair.md#assemble-a-complex-subject-from-parts). Preserve a full-subject reference for assembly. Gather detail crops and consistent angles for each unique master, including its connection to the main form. Reconstruct the master once and derive its repeated or mirrored counterparts in Blender. Give a visibly different counterpart its own references for the features that differ.
+
 ## 1. Cut the subject out of the original
 
 Open the highest-resolution original available. Identify the requested subjects, their attachments and their visible boundaries. For an entire scene, inventory identifiable environment surfaces too. Record the source camera angle and which surfaces are occluded.
@@ -23,7 +25,7 @@ If the photographs cover the required angles, proceed directly to mesh generatio
 
 Review photographed and generated views together. Check identity, pose, proportions, handedness, silhouette and attachment points. A related model or a different pose can inform visual research but cannot supply a geometric view of this object. Isolate interfering backgrounds and replace inconsistent views. For each accepted image retain its viewpoint, asset/file pin, SHA-256 and provenance. Identify details inferred by generation.
 
-For thin, overlapping or articulated parts, include an angle that reveals the gaps and the attachment to the body. In a spread-hand pose, count the four fingers and opposing thumb on each visible hand. Check the thumb side, the gaps between tips and the wrist connection at full size. A detail crop helps review this area. Keep full-subject images for the generator's named viewpoints.
+For thin, overlapping or articulated parts, include an angle that reveals the gaps and the attachment to the body. Count distinct features and check handedness against the reference at full size. For named viewpoints, show the entire reconstruction target in each image. A part-level job needs the complete master part and its mating edge in view. A whole-object job needs the complete object.
 
 ## 3. Generate the geometry
 
