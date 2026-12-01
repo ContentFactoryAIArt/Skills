@@ -1,6 +1,6 @@
 ---
 name: contentfactory-3d
-description: Author, inspect, repair, simulate, animate, export or render ContentFactory Blender and supported 2D scenes. Assemble complex characters and objects from parts, reuse mirrored geometry and verify the assembled model.
+description: Find and import public 3D models. Author, inspect, repair, simulate, animate, export or render ContentFactory Blender and supported 2D scenes. Assemble complex characters and objects from parts, reuse mirrored geometry and verify the assembled model.
 ---
 
 # ContentFactory 3D and 2D animation
@@ -27,5 +27,13 @@ Discover and describe `model_mesh_process` on the live media MCP. Each call take
 - Choose `processing.animation` for a performance available as a preset. Pass the same project's rigging job ID as `riggingJobId`, its exact GLB as `sourceMesh`, and one to five `presets`. Set `inPlace` when Blender should control travel or the subject must keep its footing. Inspect the returned GLB's actions, select the intended action and range, and play it in the staged Blender scene. Check the feet, extremities and attached objects throughout the shot.
 
 For a rigid prop turn or camera move, animate the model or camera transform in Blender. Add a skeleton when the requested motion deforms the subject.
+
+## Use a catalog model
+
+Search `model_catalog_list` in the media or unified MCP when a ready-made object or character fits the brief. Search by object name or description. Filter by `polyhaven`, `ambientcg` or `sweethome3d` when the source matters. Pass `nextAfterId` as `afterId` to continue a search.
+
+Inspect the preview, creator, source and license with `model_catalog_get`. The editable download is a ContentFactory-generated `.blend`. To use the model in a scene, call `model_catalog_import` with its `id`, the selected `revisionId` and the destination `projectId`. This requires a writable project and an assets write grant. A retry with the same identifiers returns the same project asset.
+
+Use the returned project asset and GLB file identity for Blender scene operations. Keep the Blender file for editable delivery and carry the model’s source credit into derivatives as its license requires. Public download links expire. Resolve the current revision again if the catalog reports that the selected revision has changed.
 
 See [operation routes](../contentfactory/references/operation-routes.md). Deliver owned output pins and editable state to the orchestrator when part of a film. Report a missing native capability with the affected beat or artifact.
