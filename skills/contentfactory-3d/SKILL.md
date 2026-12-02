@@ -36,4 +36,6 @@ Inspect the preview, creator, source and license with `model_catalog_get`. The e
 
 Use the returned project asset and GLB file identity for Blender scene operations. Keep the Blender file for editable delivery and carry the model’s source credit into derivatives as its license requires. Public download links expire. Resolve the current revision again if the catalog reports that the selected revision has changed.
 
+For a catalog-to-scene export, read the [editable catalog scene example](references/catalog-scene.md). Put the active project and imported GLB under `scene.projectId` and `scene.models[].source`. Select `BLENDER_SCENE_EXPORT_FORMAT_BLEND` in the request's top-level `outputFormat` for an editable Blender result; omitting that field selects GLB. Match the scene's objects and staging to the brief.
+
 See [operation routes](../contentfactory/references/operation-routes.md). Deliver owned output pins and editable state to the orchestrator when part of a film. Report a missing native capability with the affected beat or artifact.
