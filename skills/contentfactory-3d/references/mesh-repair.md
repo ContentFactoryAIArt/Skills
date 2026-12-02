@@ -34,6 +34,36 @@ Describe each operation on the selected MCP connection. Supply `projectId`, `out
 
 ## Apply a local correction
 
+### Select a patch in Blender world space
+
+Use `model_mesh_repair` on a pinned static GLB. If the object was placed in a larger Blender scene, export the scene as GLB and inspect its node IDs so that selection includes the instance placement. Set `targetNodeId` and submit `"spatial":{"preview":true}` to inspect the target. Wait and download the GLB. On the target node's mesh, `extras.contentFactorySpatialSelection` gives the original source digest, node ID and one entry per primitive with `worldMin`, `worldMax` and `worldPositionsAccessor`. All coordinates are Blender world units with Z up.
+
+For a box, set `spatial.box.center` and `dimensions` (full side lengths). Optional `rotationDegrees` uses Blender XYZ Euler angles. `falloff` is the width of the smooth transition inside the box faces. For example, a box covering the upper third of an axis-aligned plinth spans its measured X and Y extents, and runs from two thirds of its height to the top. Leave a margin around the side faces when the falloff should affect only the lower transition.
+
+For a curved region, use the [weight helper](../scripts/spatial_weights.py) inside the agent workspace. Import `select` from that script and pass any function of `(x, y, z)`. This example uses a smooth radial brush. Set `center` and a positive `radius` from the measured bounds.
+
+```python
+from math import dist
+from spatial_weights import select
+
+def brush(x, y, z):
+    t = max(0.0, 1.0 - dist((x, y, z), center) / radius)
+    return t * t * (3.0 - 2.0 * t)
+
+weights = select("inspection.glb", original_sha256, node_id, brush)
+spatial = {"weights": weights, "preview": True}
+```
+
+Submit the selector with `preview: true` and its own idempotency key. Inspect the highlighted mesh from the intended camera. Amber denotes full influence, slate denotes zero and the transition shows the falloff. Check `selectedVertices` before applying. Send the same box or weights against the **original source pin and node**, with a fresh key. Choose the operation that produces the intended shape.
+
+- `affine.values` takes 16 column-major values in Blender world space. Around pivot `c`, use the linear transform `A` and translation `c − A·c`.
+- `axial` takes `mode` (`TWIST` or `BEND`), `origin`, `axis` and `degreesPerUnit`. For a bend also give a perpendicular `bendDirection`.
+- `normalOffset` takes a signed world-unit distance. Positive values inflate the patch and negative values pinch it.
+
+Keep the inspection GLB, highlighted GLB and applied GLB as distinct project outputs. Compare the original and edited shape at matching framing and lighting. Changes to the source or instance require a fresh selection.
+
+### Transform or replace a whole node
+
 Discover and describe `model_mesh_repair`. Use a self-contained static GLB before rigging. Retain the rigged source separately if it already has animation. Pin the static GLB in `sourceMesh` and use the inspected mesh `targetNodeId`. Omit `donorNodeId` to transform the target's own mesh. For a replacement, supply the inspected donor mesh node from the same GLB. This replaces geometry at an existing target. For parts delivered in separate GLBs, place them in an editable scene or use a verified export that preserves donor and target as distinct mesh nodes.
 
 For a standalone, single-mesh master, keep its original GLB pin for the first side. Target its own node, omit `donorNodeId`, and apply the local reflection. The new output pin is the opposite-handed part. Place the two pins independently and check the mating landmarks to avoid reflecting the placement twice.

@@ -9,6 +9,8 @@ Follow the [shared workflow](../contentfactory/SKILL.md). For a film, recover th
 
 For a complex subject, plan the assembly before generating geometry. Identify the main form, unique parts, repeats and left/right pairs. Choose one master for each repeat or pair. Copy identical parts and mirror handed counterparts in the subject's local frame. Compare the assembled pair at the intended viewing distance before rigging. Follow [part assembly and pair review](references/mesh-repair.md#assemble-a-complex-subject-from-parts) for reference selection, intentional asymmetry and the supported Blender routes.
 
+To twist, bend, inflate or reshape part of a static object, [select and highlight a world-space patch](references/mesh-repair.md#select-a-patch-in-blender-world-space) using a box or a scripted weight function.
+
 For an existing rig, copy a known weighted region with its bone mapping, attach a rigid donor to one bone, or transfer weights from an intact surface to a donor that must bend. Capture the required geometry and weights before cutting. Use the [saved-scene repair workflow](references/mesh-repair.md#fit-and-bind-a-replacement) to fit landmarks, compare both parts on the same frame and inspect the seam through the saved motion.
 
 1. Inspect exact owned inputs. Use `blender_model_inspect` for stable model nodes and actions, then discover the relevant native capabilities for geometry, materials, lighting, rigs, simulation, animation or Grease Pencil. Build a typed scene from discovered controls and retain immutable source pins.
