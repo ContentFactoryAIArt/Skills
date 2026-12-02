@@ -7,6 +7,8 @@ description: Reconstruct selected objects or a whole scene from a photograph. Se
 
 Keep the original, masks, source photographs, generated views and meshes in the user's ContentFactory project. Discover tools with `operations_list` and `operations_describe`. Use each live contract revision and bind media by project, asset ID, immutable file ID and SHA-256. For several objects, prepare a separate view set for each object.
 
+When the brief names Meta, use SAM 3.1 for a 2D mask or cutout when `meta_sam_segment` is available. For a SAM 3D Objects or SAM 3D Body deliverable, verify that the requested model is present in the first-party Meta API catalog and exposed by a ContentFactory reconstruction tool. Report an unavailable model by name. Credit the actual reconstruction method whenever an approved mesh is used in a showcase.
+
 For a complex object or character, first use the full-subject photo to establish proportions and [plan the parts and their symmetry](../contentfactory-3d/references/mesh-repair.md#assemble-a-complex-subject-from-parts). Preserve a full-subject reference for assembly. Gather detail crops and consistent angles for each unique master, including its connection to the main form. Reconstruct the master once and derive its repeated or mirrored counterparts in Blender. Give a visibly different counterpart its own references for the features that differ.
 
 ## 1. Cut the subject out of the original
