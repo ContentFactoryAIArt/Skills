@@ -40,4 +40,6 @@ Use the returned project asset and GLB file identity for Blender scene operation
 
 For a catalog-to-scene export, read the [editable catalog scene example](references/catalog-scene.md). Put the active project and imported GLB under `scene.projectId` and `scene.models[].source`. Select `BLENDER_SCENE_EXPORT_FORMAT_BLEND` in the request's top-level `outputFormat` for an editable Blender result; omitting that field selects GLB. Match the scene's objects and staging to the brief.
 
+For a product still with an editable source, follow [light, review and deliver a product scene](references/catalog-scene.md#light-review-and-deliver-a-product-scene). When the user requests an action log, start it before the first scene operation. At each step record the action, its result and any change that result prompted. Include the final render and editable file locations in both the log and the handoff. Keep download tickets out of the log.
+
 See [operation routes](../contentfactory/references/operation-routes.md). Deliver owned output pins and editable state to the orchestrator when part of a film. Report a missing native capability with the affected beat or artifact.

@@ -58,3 +58,44 @@ const exportArguments = {
 ```
 
 Before submission, check the active `scene.projectId`, requested `outputFormat`, intended `scene.models` and each imported GLB source. A successful submission returns a job. Poll that job with `media_processing_job_wait` or `media_processing_job_get` until it succeeds, then verify its published output asset and Blender file. Report completion only after the owned result exists.
+
+## Light, review and deliver a product scene
+
+Place supporting pieces and props from the imported models' transformed bounds. For a countertop, check that the base meets the floor, the shelf ends have support, and the board and vase sit on the stone. Inspect these contacts from the intended camera.
+
+For an interior showcase, decide what happens in the room. An espresso bar gives the island a reason to be there: someone at a stool can see the machine, cups and work surface behind it. Use an establishing camera to show that relationship. Move a second camera close enough to reveal a material joint, a reflection or the contact between a prop and its support. A crop of the wide shot cannot reveal a newly exposed surface.
+
+For a lighting comparison, keep the camera, geometry and framing fixed across both renders. Change the motivated lights and the visible exterior together. Inspect the darker image at delivery size for noise, lost texture and clipped practical lights. Record which settings changed.
+
+For independently adjustable lights, replace the example's `scene.light` with `scene.lighting`. Describe `scene.lighting.lights` on the render or export operation. Give each source its own stable `lightId`, linear RGB color and one light type. This example uses two rectangular emitters for a roughly two-metre island. The larger warm source shapes the stone highlight. The cooler fill controls how much detail is visible beneath the top.
+
+```json
+{
+  "lights": [
+    {
+      "lightId": "north-window",
+      "color": {"red": 1, "green": 0.91, "blue": 0.79},
+      "area": {
+        "position": {"x": -2.1, "y": -1.5, "z": 3},
+        "target": {"x": 0.1, "y": 0, "z": 0.76},
+        "powerWatts": 165, "width": 2.3, "height": 1.9
+      }
+    },
+    {
+      "lightId": "cool-fill",
+      "color": {"red": 0.81, "green": 0.91, "blue": 1},
+      "area": {
+        "position": {"x": 2, "y": 0.9, "z": 2.1},
+        "target": {"x": 0, "y": 0, "z": 0.7},
+        "powerWatts": 65, "width": 1.4, "height": 1.6
+      }
+    }
+  ]
+}
+```
+
+Render a proof with `blender_scene_render`. Inspect the image for cut-off edges, floating props, blown highlights and shadow noise. After any corrections, render and inspect the final still. Pass that exact final `scene` to `blender_scene_export` with `BLENDER_SCENE_EXPORT_FORMAT_BLEND` to retain editable Area lights.
+
+Recover both completed jobs and keep each output's asset ID, file ID and SHA-256 with the source credits in the project task. For local delivery, describe `file_download` and use its declared invocation kind. It currently takes `assetId` and `mediaId` (the output file ID) through `operations_execute`. Save each ticket's HTTP response to the intended path, compare its SHA-256 with `media.sha256` from that job, and give the user both verified paths.
+
+A successful PNG can still be followed by a BLEND export that exceeds the worker's output-size limit. Check the separate export receipt before promising a hosted editable file. If you assemble a local handoff from pinned project sources, reopen it, verify the camera, objects and lights, and identify the local export in the handoff.
