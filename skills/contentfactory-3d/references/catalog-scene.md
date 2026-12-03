@@ -96,6 +96,10 @@ For independently adjustable lights, replace the example's `scene.light` with `s
 
 Render a proof with `blender_scene_render`. Inspect the image for cut-off edges, floating props, blown highlights and shadow noise. After any corrections, render and inspect the final still. Pass that exact final `scene` to `blender_scene_export` with `BLENDER_SCENE_EXPORT_FORMAT_BLEND` to retain editable Area lights.
 
+For a high-resolution delivery, describe the deployed `blender_scene_render` and set the final pixel dimensions and sample count explicitly. UHD 4K is 3840 × 2160 and UHD 8K is 7680 × 4320. A 128-sample proof is a starting point for a lit interior. Inspect native-size crops of a smooth shadow, a material texture and a hard edge. If fine details flicker or smear, compare the same camera and lights at a higher sample count. Check the downloaded PNG dimensions before delivery.
+
+For a lighting comparison in motion, use camera keyframes in `blender_animation_render`. Keep the camera path, lens and geometry consistent between lighting setups. Play the rendered frames at the delivery frame rate and watch fine texture and shadow edges through the move.
+
 Recover both completed jobs and keep each output's asset ID, file ID and SHA-256 with the source credits in the project task. For local delivery, describe `file_download` and use its declared invocation kind. It currently takes `assetId` and `mediaId` (the output file ID) through `operations_execute`. Save each ticket's HTTP response to the intended path, compare its SHA-256 with `media.sha256` from that job, and give the user both verified paths.
 
 A successful PNG can still be followed by a BLEND export that exceeds the worker's output-size limit. Check the separate export receipt before promising a hosted editable file. If you assemble a local handoff from pinned project sources, reopen it, verify the camera, objects and lights, and identify the local export in the handoff.
