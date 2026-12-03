@@ -2,6 +2,8 @@
 
 Pin the original asset, file and SHA-256. For a GLB, inspect its mesh nodes with `blender_model_inspect`. For an FBX requiring decomposition, inspect the staged model and its face assignments as described below. Keep the reference view in which the defect is clearest and a second view that shows depth. Check whether the error comes from the camera angle, a static mesh, or a deformed pose before changing geometry.
 
+For a scanned FBX character, capture the imported pose basis of each bone before posing. Some rigs store eye translations and corrective joint rotations there. Restore those transforms between shots and apply the new rotations on top. If a portrait shows empty eye sockets, compare the evaluated eye meshes and eye bones with their positions in the original import from the same camera.
+
 ## Assemble a complex subject from parts
 
 1. Keep an overall reference for proportions. Identify natural joins such as a socket, seam or rigid joint. Keep continuous deforming surfaces together where splitting would introduce an exposed seam. For each unique part, record its reference or owned mesh, scale relative to the main form, attachment landmarks, material and whether it must bend. Assign each surface to the base or to a separate part so that assembly does not overlay a second copy on geometry already present.
