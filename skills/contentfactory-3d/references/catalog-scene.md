@@ -59,6 +59,34 @@ const exportArguments = {
 
 Before submission, check the active `scene.projectId`, requested `outputFormat`, intended `scene.models` and each imported GLB source. A successful submission returns a job. Poll that job with `media_processing_job_wait` or `media_processing_job_get` until it succeeds, then verify its published output asset and Blender file. Report completion only after the owned result exists.
 
+### Walk one catalog object through delivery
+
+Use the unified project MCP connection. Fetch the schema slices needed for the next step together. For example, send this batch to `operations_describe`.
+
+```json
+{"operations":[
+  {"operationId":"blender_model_inspect","schemaSelection":{"includeOutput":false}},
+  {"operationId":"blender_scene_render","schemaSelection":{"inputPath":"scene.models","includeOutput":false}},
+  {"operationId":"blender_scene_export","schemaSelection":{"inputPath":"outputFormat","includeOutput":false}},
+  {"operationId":"creative_task_get","schemaSelection":{"includeInput":false,"outputPath":"task.context"}}
+]}
+```
+
+For each response under `operations`, record its domain, operation ID, returned `operation.contractRevision` and the requested slice. Use the cached schema document for that exact tuple. On restore, compare the compact revisions from `operations_list` and fetch only missing or changed slices. A `CONTRACT_CHANGED` response requires a fresh description. Get the current grants, limits, prices and download tickets on each run.
+
+The calls below use the example scene above. Bind each operation's own revision in its `operations_read` or `operations_execute` envelope. Values in italics refer to fields returned by earlier calls.
+
+| Call | Arguments and result to keep |
+| --- | --- |
+| Read `model_catalog_list`, then `model_catalog_get` | Search with `{"query":"lemon","limit":5}`, then get the chosen *id*. Check its preview, license and *revisionId*. |
+| Execute `model_catalog_import` | Send *id*, *revisionId* and *projectId*. The returned *id* now identifies a project asset. In *files*, select the GLB by content type. Keep its *id* and *sha256*. |
+| Read `blender_model_inspect` | Send `{projectId, source:{assetId:imported.id,fileId:glb.id}}`. Use the returned model nodes and bounds to stage the scene. |
+| Read `blender_export_limits`, then execute `blender_scene_render` and `blender_scene_export` | Read limits with `{projectId}` before a long render. Submit `{scene,idempotencyKey,outputName}` for the still, then the export example above with its own key. Poll each *jobId* with `media_processing_job_wait` using `{projectId,jobId,timeoutMs:25000}` until terminal. Keep each succeeded job's *output.assetId*, *output.fileId* and *media.sha256*. |
+| Read `assets_get`, then execute `file_download` | Send `{id:job.output.assetId}` and match *files[].id* and *sha256*. Pass `{assetId:job.output.assetId,mediaId:job.output.fileId}` through **operations_execute**. Use the returned *method* and *url*, stream the response to the delivery path and verify its SHA-256. |
+| Save and restore | Execute `creative_task_save` with the brief, production method, render location, visual reference pins, approved shots and licensing in *context.brief* and *context.reviewNotes*. Include exact BLEND, still and movie pins, media job IDs and the schema cache keys. Retain the returned *id* and *revision*. Read `creative_task_get` with `{projectId,taskId:id}`. The restored context is **task.context** inside the operation result. Resume the recorded jobs and check their output pins. |
+
+For an Atelier-style brief, the approved handoff is a server-rendered animation and its editable BLEND. Record any earlier camera move over a photograph as a separate deliverable. Respect the character license when handing off source files or publishing a film.
+
 ## Light, review and deliver a product scene
 
 Place supporting pieces and props from the imported models' transformed bounds. For a countertop, check that the base meets the floor, the shelf ends have support, and the board and vase sit on the stone. Inspect these contacts from the intended camera.
@@ -102,7 +130,37 @@ For a lighting comparison in motion, use camera keyframes in `blender_animation_
 
 Recover both completed jobs and keep each output's asset ID, file ID and SHA-256 with the source credits in the project task. For local delivery, describe `file_download` and use its declared invocation kind. It currently takes `assetId` and `mediaId` (the output file ID) through `operations_execute`. Save each ticket's HTTP response to the intended path, compare its SHA-256 with `media.sha256` from that job, and give the user both verified paths.
 
-A successful PNG can still be followed by a BLEND export that exceeds the worker's output-size limit. Check the separate export receipt before promising a hosted editable file. If you assemble a local handoff from pinned project sources, reopen it, verify the camera, objects and lights, and identify the local export in the handoff.
+Read `packedBlendMaxBytes` and `measurementNote` from `blender_export_limits`. Packing determines the final byte count. Supply `completedJobId` for the exact size of an existing export. Retry an identical export with its original key. For a size refusal, keep the successful render receipt and check the separate authorized file-upload limits before planning an alternate delivery.
+
+## Measure contact on the saved scene
+
+Reopen the same pinned file for every measurement. For the example below, bind `blend` to `{source:{assetId,fileId},sha256}` from the verified export. Bind names and face selections from the actual saved mesh inspection. Execute `blender_collision_check` with a fresh key for each changed pair.
+
+```javascript
+{
+  idempotencyKey: requestId, outputName: "Lemon on cutting board",
+  savedContact: {
+    projectId, sourceBlend: blend,
+    first: {objectName: lemonName}, second: {objectName: boardName},
+    metric: "VERTICAL_SUPPORT", maxGapMm: 0.5,
+    frameStart: 1, frameEnd: 1, frameStep: 1
+  }
+}
+```
+
+First measure board against countertop, then each lemon against the board triangles beneath its footprint. Here 0.5 mm is the example shot tolerance. For a grasp, switch to `CLOSEST_SURFACES`, set the first region to `{objectName: handMesh, selection:{faceIds: fingerPad}}` and the second to the deformed peel. Repeat for the other hand. Compare left and right hand regions on the same mesh using disjoint face IDs. Limit `allowedContact` to the intended subset on the second surface. Use step 1 from approach through the last release frame.
+
+Wait for the job, then download `report.json` from `blenderPart.artifacts`. Inspect `frames[].frame`, `status`, `gapMm`, the witness points and triangle intersection counts. Check `checkedFrames` and `unknownFrames` before accepting a pass. A 6.21 mm fruit gap exceeds the example tolerance. A clean squeeze followed by an intersection during withdrawal still fails the shot. After repair, repeat the identical selections and frames against the newly saved file's digest.
+
+## Compare materials and inspect motion
+
+Get the exact material name from `objects[].materials` in the `blender_mesh_inspect_faces` report for the saved mesh. For two reopened BLENDs, execute `blender_scene_compare_parts` with `{projectId,idempotencyKey,outputName,sourceBlend,frame:42,materialComparison:{otherBlend,otherFrame:42,materialName:"Stone",reflectionPair:true}}`. Both BLEND pins use the shape above. Download the report and both reflection images from `blenderPart.artifacts`. A changed roughness map or mapping scale should give `CHANGED` with the parameter path and two values. A lighting-only change should give `UNCHANGED`. Read the unchecked entries for an inconclusive comparison. Compare `reflections-on.png` and `reflections-off.png` at the saved camera and frame.
+
+Use `media_preview` on the delivery image with `{projectId,source,idempotencyKey,frames:{timestampsMs:[0]},nativeRegion:{x:80,y:120,width:512,height:512}}`. Inspect the 512 × 512 crop at 1:1 beside the approved photographic reference. Repeat at the reverse-hand view and the closed and reopening eyelid frames.
+
+For movement, select `clip:{startMs:0,endMs:1000}` on the delivered movie and use an even-sized native region. Play the clip at delivery speed. Read `media_quality_check` with `{projectId,source,flicker:{interval:{startMs:0,endMs:1000},region:{x:80,y:120,width:96,height:96},searchRadiusPixels:8}}`. Inspect `flicker.frames` for large `meanAbsoluteLumaDelta`, the tracked pixel shift and `uncheckedReason`. Examine the corresponding frame pair when rotation, zoom or occlusion makes translation tracking unreliable.
+
+Before authorizing a whole-film review, read `video_review_preflight` with the corrected file's `source.file`, `expectedSourceSha256`, criteria, language and `submission:{projectId,maxChargeCents:0}`. Read `quote.maximumChargeCents` and `sourceSha256`. After a separately authorized review, compare `analysis.review.sourceSha256` and `operation.chargedCents` in `media_analysis_result_get` against the approved cut.
 
 ## Judge photorealism across shots
 
