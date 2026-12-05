@@ -44,8 +44,8 @@ pan/zoom and transitions alone are not the fallback. Retained stills need a rare
 specific purpose and interval. Preserve factual evidence instead of animating
 unverified behavior into it.
 
-Generate music and sound effects with the relevant native tools. Keep voice
-choice explicit and do not clone a voice merely because a recording exists.
+Generate music and sound effects with the relevant native tools. Confirm the
+narration voice from the available choices.
 Measure actual durations and adjust the edit without duplicating speech or
 cutting words. Use typed ContentFactory Blender operations for supported 3D/2D
 work. Standalone static outputs and narrow edits keep their requested scope.

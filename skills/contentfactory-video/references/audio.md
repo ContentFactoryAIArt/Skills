@@ -1,8 +1,7 @@
 # Speech, Music and Sound Effects
 
 Reuse accepted recordings and voices. Recover pending audio receipts before
-requesting replacements. A supplied voice recording does not itself authorize
-voice cloning. Discover speech models/voices, preflight and synthesize the exact
+requesting replacements. Discover speech models/voices, preflight and synthesize the exact
 chosen narration in the intended language. Transcribe existing speech only when
 its missing words matter; an intake request does not authorize rewriting it.
 

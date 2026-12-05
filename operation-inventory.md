@@ -4,7 +4,7 @@ Live discovery snapshot: 2026-11-08, from the connected Media, Generate and Comp
 
 Each endpoint exposes four stable MCP tools: operations_list discovers summaries; operations_describe returns contract revisions and JSON schemas; operations_read invokes a read; operations_execute invokes a write, paid operation or transfer-ticket operation. Use the current exact contractRevision with the full canonical arguments.
 
-Counts: Media 108, Generate 20, Compose 38; six shared content-operation entries occur in both Media and Generate, giving 160 distinct operation IDs. Scope and effects below are the returned compact catalog metadata. Empty effects means no flags were returned, not that an execute operation has no effect.
+This list covers 108 Media entries, 19 Generate entries and 38 Compose entries. Six entries appear in both Media and Generate, giving 159 distinct operation IDs. Scope and effects below are the returned compact catalog metadata. Empty effects means no flags were returned, not that an execute operation has no effect.
 
 ## Media
 
@@ -136,8 +136,7 @@ Counts: Media 108, Generate 20, Compose 38; six shared content-operation entries
 - music_compose [execute; flags: mayCharge, idempotent, openWorld; scopes: assets_read, assets_write, assets_spend; skill: contentfactory-generate]: Compose music from a prompt (up to 4100 characters), explicit model version and durationMs (3000..600000)
 - sound_effects_generate [execute; flags: mayCharge, idempotent, openWorld; scopes: assets_read, assets_write, assets_spend; skill: contentfactory-generate]: Generate a sound effect from text (up to 10000 characters) and durationMs (500..30000)
 - speech_models_list [read; flags: idempotent, openWorld; scopes: assets_read; skill: contentfactory-generate]: List currently available speech models
-- speech_synthesize [execute; flags: mayCharge, idempotent, openWorld; scopes: assets_read, assets_write, assets_spend; skill: contentfactory-generate]: Synthesize speech using a live model and voice selection or a project-owned cloned voice resource
-- speech_voice_clone [execute; flags: mayCharge, idempotent, openWorld; scopes: assets_read, assets_write, assets_spend; skill: contentfactory-generate]: Create a reusable speech voice from a project audio source
+- speech_synthesize [execute; flags: mayCharge, idempotent, openWorld; scopes: assets_read, assets_write, assets_spend; skill: contentfactory-generate]: Synthesize speech using a live model and a catalog or project voice
 - speech_voices_list [read; flags: idempotent, openWorld; scopes: assets_read; skill: contentfactory-generate]: List currently available speech voices and supported languages
 
 ## Compose
